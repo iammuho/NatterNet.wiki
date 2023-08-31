@@ -3,6 +3,21 @@
 
 In this Wiki page, we're diving into the architecture of NatterNet, explaining how the application handles requests from end to end. Specifically, we're focusing on how WebSockets and other components interact in the system.
 
+## Components and Services in NatterNet
+
+## Components and Services in NatterNet
+
+| Component      | Description                                                                  | Why We Use It                                                                               |
+|----------------|------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| MongoDB        | A NoSQL database that stores user information, chat history, and other data. | Provides flexibility to store complex data structures, and is highly scalable.              |
+| NATS           | A high-performance messaging system for cloud-native applications.          | Enables real-time, distributed messaging and event streaming, improving system responsiveness. |
+| Go             | The backend language we use for the application.                             | Known for its simplicity and efficiency, Go is perfect for building scalable APIs.          |
+| WebSocket      | A protocol for full-duplex communication channels over a single TCP connection. | Enables real-time bidirectional communication between the server and client.                 |
+| Docker         | A platform to develop, ship, and run applications in containers.             | Simplifies deployment, helps in isolating apps in a reproducible environment.               |
+| JWT            | JSON Web Tokens for authentication.                                          | Stateless and secure way to transmit information between parties as a JSON object.          |
+| Fiber (Fasthttp)| An efficient web framework built on top of Fasthttp.                          | Offers high-performance HTTP routing and middleware support, designed to be easy and fast.  |
+| Uber Zap Logger| A blazing fast logging library tailored for structured logging.               | Provides high-performance logging with a focus on ease of use and structured logging.       |
+
 ## How Different Domains Send Data to WebSocket Clients
 
 In NatterNet, the WebSocket entrypoint acts as a centralized gateway for real-time communication, located under the `user domain`. All clients connect to the WebSocket server via the URL `api/v1/ws/[ACCESS TOKEN]`. Once the client is authenticated and connected, it starts receiving real-time updates based on the user's subscription or actions. This WebSocket server is also a subscriber to the NATS streaming service, which listens for specific events published by different domains in the application.
