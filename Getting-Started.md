@@ -49,9 +49,9 @@ To secure the API with JWT (JSON Web Tokens), you'll need to generate a pair of 
     2. Run the RSA key generation script with root privileges:
 
      ```sh
-    sudo bash hack/rsa.sh
+    sudo bash _hack/rsa.sh
     ```
-    
+
     This script will generate RSA public and private keys and place them in the /etc/ssl/certs/ directory. The script also sets the necessary read permissions.
 
 2. **Generate Pairs**
