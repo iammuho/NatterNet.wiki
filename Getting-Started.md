@@ -44,7 +44,7 @@ To secure the API with JWT (JSON Web Tokens), you'll need to generate a pair of 
 1. Open your terminal and navigate to the project's root directory.
 2. Run the RSA key generation script with root privileges:
 
-    ```sh
+```sh
 sudo bash _hack/rsa.sh
 ```
 
