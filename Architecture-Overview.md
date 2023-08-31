@@ -5,8 +5,6 @@ In this Wiki page, we're diving into the architecture of NatterNet, explaining h
 
 ## Components and Services in NatterNet
 
-## Components and Services in NatterNet
-
 | Component      | Description                                                                  | Why We Use It                                                                               |
 |----------------|------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
 | MongoDB        | A NoSQL database that stores user information, chat history, and other data. | Provides flexibility to store complex data structures, and is highly scalable.              |
@@ -25,20 +23,39 @@ In NatterNet, the WebSocket entrypoint acts as a centralized gateway for real-ti
 For instance, when a new message is created in the `chat domain`, the chat service publishes an event to NATS. The WebSocket server, listening to this event, will then forward the new message to all relevant WebSocket clients. This architecture allows us to maintain a single WebSocket connection per user, while still being able to disseminate information from multiple domains. It provides a cohesive and scalable way to manage real-time updates and significantly reduces the complexity of client-side implementations.
 
 
- +--------------+           +--------------+             +------------+                   +-----------+
- | HTTP Clients | --------> | HTTP API     | ----------> | Domain     | ----------------> | NATS       |
- | (Web, Mobile)|           | (Interfaces) |             | (Services) |                   | (Streaming)|
- +--------------+           +--------------+             +------------+                   +-----------+
-                                              |                                           /       
-                                              |                                          /
-                                              |                                         /
-                                              |                                        /
-                                              |                                       /
-                                              |                                      /
- +--------------+                              |                                     /      +--------------+
- | WebSocket    | <-----------------------------------------------------------------------| WebSocket    |
- | Clients      |  Listens to NATS Events and sends data to WebSocket clients            | Server       |
- +--------------+                                                                         +--------------+
+                  +------------+
+                  | HTTP Client|
+                  +------+-----+
+                         |
+                         v
+                  +------+-----+
+                  | HTTP API   |<---------------------+
+                  +------+-----+                      |
+                         |                            |
+                         v                            |
+                  +------+-----+                      |
+                  |  Domains   |--------------------+ |
+                  +------+-----+                    | |
+                         |                          | |
+                         v                          | |
+                  +------+-----+                    | |
+                  |    NATS    |--------------------+ |
+                  +------+-----+                      |
+                         |                            |
+                         v                            |
+                  +------+-----+                      |
+                  | User Stream|----------------------+
+                  +------+-----+
+                         |
+                         v
+                  +------+-----+
+                  | WebSocket  |
+                  +------+-----+
+                         |
+                         v
+                  +------+-----+
+                  | WS Clients |
+                  +------------+
 
 
 
