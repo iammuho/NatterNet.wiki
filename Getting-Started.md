@@ -41,16 +41,35 @@ Before you start, make sure you have Docker and Docker Compose installed on your
 
 To secure the API with JWT (JSON Web Tokens), you'll need to generate a pair of RSA keys. Below is the related code snippet:
 
-1. **Generate RSA Private Key**
+1. **Generate RSA keys for JWT**
 
-    ```bash
-    openssl genpkey -algorithm RSA -out private.pem
+    Before you start the server, you'll need to generate RSA keys that will be used for signing and verifying JWT tokens.
+
+    1.Open your terminal and navigate to the project's root directory.
+    2. Run the RSA key generation script with root privileges:
+
+     ```sh
+    sudo bash hack/rsa.sh
     ```
+    
+    This script will generate RSA public and private keys and place them in the /etc/ssl/certs/ directory. The script also sets the necessary read permissions.
 
-2. **Generate RSA Public Key**
+2. **Generate Pairs**
 
-    ```bash
-    openssl rsa -pubout -in private.pem -out public.pem
+Generates a key pair, either for signing/verification or encryption/decryption. Generated keys will be written to the current directory.
+
+    ```go
+        # Generate keys for signing (for RSA-PSS)
+        jose-util generate-key --use sig --alg RS256
+
+        # Generate keys for signing (for EdDSA)
+        jose-util generate-key --use sig --alg EdDSA
+
+        # Generate keys for encryption (for RSA-OAEP)
+        jose-util generate-key --use enc --alg RSA-OAEP
+
+        # Generate keys for encryption (for ECDH-ES)
+        jose-util generate-key --use enc --alg ECDH-ES+A128KW
     ```
 
 3. **Environment Variables**
